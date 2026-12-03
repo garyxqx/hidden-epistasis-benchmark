@@ -21,3 +21,18 @@ The manuscript compares measurement weighting, numerical interval search, and ac
 Each reported comparison identifies its simulator version, candidate cases, observation budget, score definition, and analysis unit. The review supplement is prepared separately and contains anonymized summary data and scripts for reproducing the main paired comparisons.
 
 See the [research overview](RESEARCH_OVERVIEW.md) for the experimental design, key results, and current evidence limits.
+
+## Analysis scripts
+
+The `analysis/` directory contains scripts for reproducing reported metrics,
+plotting paired benchmark results, and preparing and analyzing AdK trajectories.
+These scripts use external assay summaries or trajectory inputs.
+Run the plotting script with the path to a review-data ZIP containing
+`formal_agent_metrics.csv`.
+
+```bash
+python -m pip install numpy matplotlib
+python analysis/reproduce_review_metrics.py /path/to/extracted-metrics
+python analysis/joint_world_figure.py /path/to/metrics.zip
+python analysis/md_replication_analysis.py --help
+```
