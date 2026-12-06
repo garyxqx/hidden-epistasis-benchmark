@@ -40,3 +40,20 @@ python analysis/md_replication_analysis.py --help
 ```
 
 The MD analysis takes prepared systems and trajectories and writes per-frame and per-trajectory tables, four-genotype contrasts, and leave-one-trajectory-out diagnostics. See the [script](analysis/md_replication_analysis.py) for its input layout.
+
+## GPT replay under the controlled coupling intervention
+
+With Python 3.11+, set `SUPP` to the extracted supplement root and run the commands below from this repository. The offline commands verify packet hashes, recompute world-level contrasts in `paired.csv` in the records directory, check them independently, and report the paired summaries.
+
+```bash
+SWEEP="$SUPP/research_workflow/factorial/coupling_sweep"
+RECORDS="$SUPP/icml2027/sweep_gpt"
+python analysis/sweep_replay/run.py "$SUPP" new_runs --check-only
+python analysis/sweep_replay/score.py "$RECORDS" "$SWEEP"
+python analysis/sweep_replay/verify.py "$RECORDS" "$SWEEP" --results
+python analysis/sweep_replay/report.py "$RECORDS"
+```
+
+For a new 32-session experiment, run `python analysis/sweep_replay/run.py "$SUPP" new_runs` with an authenticated local Codex CLI supporting the registered model and runner flags. Supply a new directory for the outputs. The runner shuffles session launch order with seed 1205 and preserves the recorded measurement order inside each packet. Use the new directory in place of `$RECORDS` for scoring.
+
+Two additional offline analyses use the same extracted supplement. Run `python analysis/score_packet_ablation.py "$SUPP"` for the ten-world full-versus-filtered replay and `python analysis/paired_uncertainty.py "$SUPP"` for the mutation-pair resampling and leave-one-pair-out summaries.
